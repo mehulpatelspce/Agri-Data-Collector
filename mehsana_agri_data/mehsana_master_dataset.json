@@ -1,0 +1,277 @@
+{
+  "metadata": {
+    "dataset_name": "Mehsana District Agricultural Dataset (Multi-API)",
+    "version": "2.0",
+    "purpose": "LLM Training - Structured Agricultural Data",
+    "district": "Mehsana (Mahesana)",
+    "state": "Gujarat",
+    "region": "North Gujarat",
+    "country": "India",
+    "geo_centroid": {
+      "latitude": 23.67,
+      "longitude": 72.5
+    },
+    "date_range": {
+      "start": "2023-01-01",
+      "end": "2025-12-31"
+    },
+    "created_at": "2026-06-07T10:16:38.194039",
+    "data_sources": {
+      "global": [
+        {
+          "name": "Open-Meteo Historical Weather API (ERA5-Land)",
+          "url": "https://archive-api.open-meteo.com/v1/archive",
+          "api_key": "None required",
+          "license": "CC BY 4.0",
+          "variables": [
+            "temperature_2m_max",
+            "temperature_2m_min",
+            "temperature_2m_mean",
+            "precipitation_sum",
+            "rain_sum",
+            "et0_fao_evapotranspiration",
+            "windspeed_10m_max",
+            "relative_humidity_2m_max",
+            "relative_humidity_2m_min",
+            "shortwave_radiation_sum",
+            "soil_temperature_0_to_7cm_mean",
+            "soil_moisture_0_to_7cm_mean"
+          ],
+          "resolution": "0.1° (~9 km), daily",
+          "coverage": "1950–present"
+        },
+        {
+          "name": "NASA POWER Agricultural Community API",
+          "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+          "api_key": "None required",
+          "license": "Open / NASA",
+          "variables": [
+            "ALLSKY_SFC_SW_DWN",
+            "T2M",
+            "T2M_MAX",
+            "T2M_MIN",
+            "RH2M",
+            "PRECTOTCORR",
+            "WS2M",
+            "GWETTOP",
+            "GWETROOT",
+            "EVPTRNS"
+          ],
+          "resolution": "0.5° (~55 km), daily",
+          "coverage": "1984–present"
+        }
+      ],
+      "indian_government": [
+        {
+          "name": "AGMARKNET Daily Mandi Prices",
+          "url": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24",
+          "portal": "https://data.gov.in",
+          "api_key": "Required — register free at data.gov.in",
+          "resource_id": "35985678-0d79-46b4-9ed6-6f13308a1d24",
+          "variables": [
+            "commodity",
+            "market",
+            "min_price",
+            "max_price",
+            "modal_price"
+          ],
+          "resolution": "Daily, per commodity per mandi",
+          "coverage": "2016–present",
+          "note": "Set env var DATAGOV_API_KEY"
+        },
+        {
+          "name": "Area, Production & Yield of Major Crops — Gujarat",
+          "url": "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+          "portal": "https://data.gov.in",
+          "api_key": "Required — register free at data.gov.in",
+          "resource_id": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+          "variables": [
+            "crop",
+            "season",
+            "area_ha",
+            "production_tonnes",
+            "yield_kg_per_ha"
+          ],
+          "resolution": "Annual, district-wise",
+          "coverage": "1997–present"
+        }
+      ]
+    }
+  },
+  "talukas": {
+    "Mehsana": {
+      "latitude": 23.586,
+      "longitude": 72.369,
+      "avg_rainfall_mm": 774
+    },
+    "Unjha": {
+      "latitude": 23.8,
+      "longitude": 72.37,
+      "avg_rainfall_mm": 741
+    },
+    "Visnagar": {
+      "latitude": 23.7,
+      "longitude": 72.55,
+      "avg_rainfall_mm": 662
+    },
+    "Kadi": {
+      "latitude": 23.3,
+      "longitude": 72.33,
+      "avg_rainfall_mm": 814
+    },
+    "Kheralu": {
+      "latitude": 23.88,
+      "longitude": 72.62,
+      "avg_rainfall_mm": 678
+    },
+    "Becharaji": {
+      "latitude": 23.73,
+      "longitude": 72.17,
+      "avg_rainfall_mm": 663
+    },
+    "Jotana": {
+      "latitude": 23.5,
+      "longitude": 72.55,
+      "avg_rainfall_mm": 746
+    },
+    "Vijapur": {
+      "latitude": 23.56,
+      "longitude": 72.75,
+      "avg_rainfall_mm": 808
+    },
+    "Satlasana": {
+      "latitude": 23.97,
+      "longitude": 72.65,
+      "avg_rainfall_mm": 752
+    },
+    "Vadnagar": {
+      "latitude": 23.79,
+      "longitude": 72.64,
+      "avg_rainfall_mm": 645
+    }
+  },
+  "weather_summary": {
+    "Becharaji": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 32.43,
+      "avg_temp_min_c": 21.32,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 76.7,
+      "avg_soil_moisture": 0.2096
+    },
+    "Jotana": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 32.04,
+      "avg_temp_min_c": 21.69,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 75.5,
+      "avg_soil_moisture": 0.2224
+    },
+    "Kadi": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 32.65,
+      "avg_temp_min_c": 21.68,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 75.8,
+      "avg_soil_moisture": 0.2065
+    },
+    "Kheralu": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 31.7,
+      "avg_temp_min_c": 20.89,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 76.4,
+      "avg_soil_moisture": 0.2176
+    },
+    "Mehsana": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 32.31,
+      "avg_temp_min_c": 21.41,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 76.4,
+      "avg_soil_moisture": 0.2133
+    },
+    "Satlasana": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 31.46,
+      "avg_temp_min_c": 20.66,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 77.0,
+      "avg_soil_moisture": 0.2191
+    },
+    "Unjha": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 32.03,
+      "avg_temp_min_c": 21.23,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 76.2,
+      "avg_soil_moisture": 0.2127
+    },
+    "Vadnagar": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 31.7,
+      "avg_temp_min_c": 20.84,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 76.8,
+      "avg_soil_moisture": 0.2162
+    },
+    "Vijapur": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 31.79,
+      "avg_temp_min_c": 21.14,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 77.0,
+      "avg_soil_moisture": 0.2113
+    },
+    "Visnagar": {
+      "record_count": 1096,
+      "date_range": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "avg_temp_max_c": 31.88,
+      "avg_temp_min_c": 21.0,
+      "total_precip_mm": 0,
+      "avg_humidity_max_pct": 76.9,
+      "avg_soil_moisture": 0.2088
+    }
+  },
+  "mandi_summary": {},
+  "crop_production": []
+}

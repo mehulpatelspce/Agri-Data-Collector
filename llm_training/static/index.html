@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehsana Agri-LLM Studio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">🌱</span>
+                <div class="logo-text">
+                    <h1>Agri-LLM</h1>
+                    <span class="subtext">Mehsana Studio v2.0</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" id="tab-btn-dashboard" onclick="switchTab('dashboard')">
+                    <span class="nav-icon">📊</span>
+                    Training Dashboard
+                </button>
+                <button class="nav-item" id="tab-btn-chat" onclick="switchTab('chat')">
+                    <span class="nav-icon">💬</span>
+                    Interactive Chat
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="district-info">
+                    <div class="info-row">
+                        <span class="label">District:</span>
+                        <span class="val">Mehsana, Gujarat</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Talukas:</span>
+                        <span class="val">10 Covered</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">GPS Centroid:</span>
+                        <span class="val">23.67°N, 72.50°E</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- TAB 1: DASHBOARD -->
+            <section class="tab-content active" id="tab-dashboard">
+                <header class="content-header">
+                    <h2>Training Control Center</h2>
+                    <p class="section-desc">Fine-tune a local DistilGPT2 LLM on 2+ years of agricultural daily weather and soil datasets.</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Control Panel Card -->
+                    <div class="card glassmorphic control-card">
+                        <h3>Pipeline Status</h3>
+                        <div class="status-indicator">
+                            <span class="status-pulse" id="status-pulse"></span>
+                            <span class="status-label" id="status-label">Ready to train</span>
+                        </div>
+                        <p class="card-desc">Preprocessing merges weather data (Open-Meteo) with soil metrics (NASA POWER) into formatted QA sequences, then trains the model.</p>
+                        <button class="btn btn-primary" id="btn-start-train" onclick="startTraining()">
+                            🚀 Start Preprocessing & Training
+                        </button>
+                    </div>
+
+                    <!-- Metrics Card -->
+                    <div class="card glassmorphic chart-card">
+                        <h3>Training Metrics</h3>
+                        <div class="chart-container">
+                            <canvas id="lossChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Live Terminal Output -->
+                    <div class="card glassmorphic terminal-card">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">train_pipeline.log</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            [System] Ready. Click the "Start Preprocessing & Training" button to begin the fine-tuning process.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INTERACTIVE CHAT -->
+            <section class="tab-content" id="tab-chat">
+                <header class="content-header">
+                    <h2>Interactive Chat Assistant</h2>
+                    <p class="section-desc">Test your model's domain knowledge. Compare response accuracy of the raw base LLM versus the fine-tuned LLM.</p>
+                </header>
+
+                <div class="chat-layout">
+                    <!-- Quick-start Prompt Chips -->
+                    <div class="prompt-chips">
+                        <span class="chip-label">Quick test:</span>
+                        <button class="chip" onclick="useQuickPrompt('What was the weather like in Unjha on 2023-08-15?')">⛅ Unjha Weather 2023</button>
+                        <button class="chip" onclick="useQuickPrompt('Tell me about the soil conditions in Mehsana on January 1, 2023.')">🧬 Mehsana Soil Jan-23</button>
+                        <button class="chip" onclick="useQuickPrompt('Did it rain in Vijapur taluka on May 29, 2023?')">🌧️ Vijapur Rain May-23</button>
+                        <button class="chip" onclick="useQuickPrompt('What was the maximum temperature in Vadnagar on 2024-03-30?')">🔥 Vadnagar Max Temp</button>
+                    </div>
+
+                    <!-- Dual Output Pane -->
+                    <div class="dual-output-pane">
+                        <!-- Left Pane: Baseline Model -->
+                        <div class="chat-pane glassmorphic" id="chat-pane-base">
+                            <div class="pane-header">
+                                <span class="badge badge-gray">Raw Causal Model</span>
+                                <h3>Base DistilGPT2</h3>
+                            </div>
+                            <div class="chat-messages" id="messages-base">
+                                <div class="message system-msg">
+                                    <p>I have general knowledge but no local Mehsana agriculture/weather dataset training. Ask a question and see how I perform.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: Fine-Tuned Model -->
+                        <div class="chat-pane glassmorphic" id="chat-pane-tuned">
+                            <div class="pane-header">
+                                <span class="badge badge-emerald">Fine-Tuned LLM</span>
+                                <h3>Mehsana-Agri-LLM</h3>
+                            </div>
+                            <div class="chat-messages" id="messages-tuned">
+                                <div class="message system-msg">
+                                    <p>I am fine-tuned on Mehsana District agricultural and daily weather telemetry. Ask me details about daily conditions!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Box -->
+                    <div class="chat-input-area glassmorphic">
+                        <input type="text" id="chat-input" placeholder="Ask about daily weather, temperatures, or soil moisture in a taluka..." onkeydown="if(event.key === 'Enter') sendPrompt()">
+                        <button class="btn btn-emerald" id="btn-send-chat" onclick="sendPrompt()">Send Query</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
