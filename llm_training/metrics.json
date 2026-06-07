@@ -54,5 +54,13 @@
     "loss": 1.9435480833053589,
     "eval_loss": null,
     "eval_runtime": null
+  },
+  {
+    "step": 16,
+    "epoch": 0.12,
+    "learning_rate": 4.4444444444444447e-05,
+    "loss": 2.027247428894043,
+    "eval_loss": null,
+    "eval_runtime": null
   }
 ]
