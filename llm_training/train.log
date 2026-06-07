@@ -1,0 +1,48 @@
+--- STARTING DATA PREPROCESSING ---
+Reading Open-Meteo weather data: E:\COLLEGE\AI Agent\Agri Data Collector\mehsana_agri_data\mehsana_weather_daily.csv
+Reading NASA POWER weather data: E:\COLLEGE\AI Agent\Agri Data Collector\mehsana_agri_data\mehsana_nasa_power.csv
+Merging datasets...
+Total merged records: 10960
+Subsampling dataset to 60 daily records...
+Generated 300 QA pairs.
+Successfully saved dataset to E:\COLLEGE\AI Agent\Agri Data Collector\llm_training\qa_dataset.jsonl
+
+--- PREPROCESSING COMPLETED ---
+--- STARTING MODEL TRAINING ---
+Loading dataset: E:\COLLEGE\AI Agent\Agri Data Collector\llm_training\qa_dataset.jsonl
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 300 examples [00:00, 1901.26 examples/s]Generating train split: 300 examples [00:00, 1668.69 examples/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Train dataset size: 270
+Validation dataset size: 30
+Loading model and tokenizer: distilgpt2
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  26%|\u2588\u2588\u258b       | 20/76 [00:00<00:00, 199.88it/s]Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 76/76 [00:00<00:00, 464.65it/s]
+Tokenizing datasets...
+Map:   0%|          | 0/270 [00:00<?, ? examples/s]Map: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 270/270 [00:00<00:00, 419.55 examples/s]Map: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 270/270 [00:00<00:00, 345.99 examples/s]
+Map:   0%|          | 0/30 [00:00<?, ? examples/s]Map: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 30/30 [00:00<00:00, 69.26 examples/s]
+Configuring Trainer...
+Starting fine-tuning...
+  0%|          | 0/135 [00:00<?, ?it/s][transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+  1%|          | 1/135 [01:00<2:15:19, 60.60s/it]  1%|\u258f         | 2/135 [02:01<2:15:01, 60.91s/it]                                                   1%|\u258f         | 2/135 [02:02<2:15:01, 60.91s/it]  2%|\u258f         | 3/135 [03:01<2:12:30, 60.23s/it]  3%|\u258e         | 4/135 [03:56<2:07:28, 58.38s/it]                                                   3%|\u258e         | 4/135 [03:57<2:07:28, 58.38s/it]  4%|\u258e         | 5/135 [06:51<3:36:55, 100.12s/it]  4%|\u258d         | 6/135 [08:54<3:52:06, 107.96s/it]                                                    4%|\u258d         | 6/135 [08:56<3:52:06, 107.96s/it]  5%|\u258c         | 7/135 [09:46<3:11:54, 89.95s/it]   6%|\u258c         | 8/135 [10:59<2:58:23, 84.28s/it]                                                   6%|\u258c         | 8/135 [11:00<2:58:23, 84.28s/it]  7%|\u258b         | 9/135 [12:07<2:46:20, 79.21s/it]  7%|\u258b         | 10/135 [13:10<2:34:24, 74.11s/it]                                                    7%|\u258b         | 10/135 [13:12<2:34:24, 74.11s/it]{'loss': '3.731', 'grad_norm': '12.54', 'learning_rate': '4.963e-05', 'epoch': '0.01481'}
+{'loss': '3.23', 'grad_norm': '13.8', 'learning_rate': '4.889e-05', 'epoch': '0.02963'}
+{'loss': '2.627', 'grad_norm': '9.667', 'learning_rate': '4.815e-05', 'epoch': '0.04444'}
+{'loss': '2.271', 'grad_norm': '11.74', 'learning_rate': '4.741e-05', 'epoch': '0.05926'}
+{'loss': '2.574', 'grad_norm': '9.217', 'learning_rate': '4.667e-05', 'epoch': '0.07407'}
+
+  0%|          | 0/15 [00:00<?, ?it/s][A
+ 13%|\u2588\u258e        | 2/15 [00:01<00:08,  1.46it/s][A
+ 20%|\u2588\u2588        | 3/15 [00:02<00:09,  1.21it/s][A
+ 27%|\u2588\u2588\u258b       | 4/15 [00:04<00:15,  1.42s/it][A
+ 33%|\u2588\u2588\u2588\u258e      | 5/15 [00:05<00:13,  1.32s/it][A
+ 40%|\u2588\u2588\u2588\u2588      | 6/15 [00:09<00:19,  2.21s/it][A
+ 47%|\u2588\u2588\u2588\u2588\u258b     | 7/15 [00:12<00:18,  2.31s/it][A
+ 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 8/15 [00:13<00:12,  1.84s/it][A
+ 60%|\u2588\u2588\u2588\u2588\u2588\u2588    | 9/15 [00:14<00:09,  1.56s/it][A
+ 67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 10/15 [00:15<00:06,  1.37s/it][A
+ 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 11/15 [00:16<00:05,  1.48s/it][A
+ 80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 12/15 [00:17<00:03,  1.23s/it][A
+ 87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 13/15 [00:18<00:02,  1.14s/it][A
+ 93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 14/15 [00:19<00:01,  1.20s/it][A
+100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 15/15 [00:21<00:00,  1.21s/it][A                                                  
+                                               [A  7%|\u258b         | 10/135 [13:46<2:34:24, 74.11s/it]
+100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 15/15 [00:21<00:00,  1.21s/it][A
+                                               [A  8%|\u258a         | 11/135 [14:24<2:33:31, 74.28s/it]  9%|\u2589         | 12/135 [15:44<2:35:48, 76.00s/it]                                                    9%|\u2589         | 12/135 [15:45<2:35:48, 76.00s/it] 10%|\u2589         | 13/135 [16:26<2:13:40, 65.75s/it] 10%|\u2588         | 14/135 [17:26<2:08:38, 63.79s/it]                                                   10%|\u2588         | 14/135 [17:27<2:08:38, 63.79s/it]
